@@ -18,13 +18,18 @@ export default function BookingModal() {
     if (isOpen) {
       document.body.style.overflow = "hidden";
       setTimeout(() => nameRef.current?.focus(), 100);
+      const handleKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") close();
+      };
+      window.addEventListener("keydown", handleKey);
+      return () => {
+        document.body.style.overflow = "";
+        window.removeEventListener("keydown", handleKey);
+      };
     } else {
       document.body.style.overflow = "";
     }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
+  }, [isOpen, close]);
 
   useEffect(() => {
     if (!isOpen) {
