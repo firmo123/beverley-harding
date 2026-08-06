@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useStaticMode } from "./StaticModeContext";
 
 interface AnnotationProps {
   children: string;
@@ -17,16 +18,17 @@ export default function Annotation({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-40px" });
   const prefersReducedMotion = useReducedMotion();
+  const isStatic = useStaticMode();
 
   return (
     <span
       ref={ref}
-      className={`inline-block font-display italic text-sm md:text-base text-mushroom ${className}`}
+      className={`inline-block italic text-sm md:text-base text-clay ${className}`}
     >
       {children}
       {withUnderline && (
         <svg
-          className="block w-full mt-0.5"
+          className="block w-full mt-0.5 text-clay"
           viewBox="0 0 120 8"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -39,15 +41,15 @@ export default function Annotation({
             stroke="currentColor"
             strokeWidth="1.5"
             strokeLinecap="round"
-            initial={{ pathLength: 0 }}
+            initial={isStatic ? { pathLength: 1 } : { pathLength: 0 }}
             animate={
-              prefersReducedMotion
+              isStatic || prefersReducedMotion
                 ? { pathLength: 1 }
                 : isInView
                   ? { pathLength: 1 }
                   : { pathLength: 0 }
             }
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+            transition={isStatic ? { duration: 0 } : { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
           />
         </svg>
       )}

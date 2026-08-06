@@ -10,7 +10,7 @@ const FACTS = [
 
 export default function Credibility() {
   return (
-    <section className="bg-burgundy text-cream section-padding-sm">
+    <section className="bg-forest text-cream section-padding-sm">
       <div className="container-wide">
         <FadeIn>
           <p className="eyebrow text-cream/60 text-center mb-10">

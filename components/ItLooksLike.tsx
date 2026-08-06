@@ -1,6 +1,8 @@
 "use client";
 
 import FadeIn from "./FadeIn";
+import Annotation from "./Annotation";
+import Asterisk from "./Asterisk";
 
 const OUTCOMES = [
   {
@@ -28,54 +30,70 @@ export default function ItLooksLike() {
   return (
     <section className="bg-cream section-padding">
       <div className="container-wide">
-        <FadeIn>
-          <p className="max-w-prose text-ink/80 mb-6">
-            That&rsquo;s why it&rsquo;s time to build solid operational
-            foundations that will let your business run without it all running
-            through you.
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.05}>
-          <h2 className="font-display display-lg text-ink mb-16 md:mb-20">
-            It looks like:
-          </h2>
-        </FadeIn>
-
-        <div className="grid md:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-16 md:gap-y-20 mb-20">
-          {OUTCOMES.map((item, i) => (
-            <FadeIn key={i} delay={0.05 * i}>
-              <article>
-                <h3 className="font-display display-sm text-ink mb-5">
-                  {item.heading}
-                </h3>
-                {Array.isArray(item.body) ? (
-                  item.body.map((p, j) => (
-                    <p key={j} className="max-w-prose text-ink/80 mb-4 last:mb-0">
-                      {p}
-                    </p>
-                  ))
-                ) : (
-                  <p className="max-w-prose text-ink/80">{item.body}</p>
-                )}
-              </article>
+        <div className="grid lg:grid-cols-[200px_1fr] gap-8 lg:gap-16">
+          {/* R2: Sticky label */}
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <FadeIn>
+              <Annotation withUnderline>the outcome</Annotation>
             </FadeIn>
-          ))}
-        </div>
-
-        <FadeIn>
-          <div className="max-w-3xl">
-            <p className="body-lg text-ink/80 mb-4">
-              When these are in place, growth starts feeling easier instead of
-              heavier, and the moves you&rsquo;ve been postponing stop waiting
-              for capacity you don&rsquo;t have.
-            </p>
-            <p className="font-display italic text-lg text-mushroom">
-              (And you get to enjoy the success you&rsquo;ve built. Isn&rsquo;t
-              that the whole point?)
-            </p>
           </div>
-        </FadeIn>
+
+          {/* R2: Content */}
+          <div>
+            <FadeIn>
+              <p className="max-w-[54ch] text-ink/70 mb-6">
+                That&rsquo;s why it&rsquo;s time to build solid operational
+                foundations that will let your business run without it all
+                running through you.
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.05}>
+              <h2 className="display-lg text-ink mb-16 md:mb-20">
+                It looks like:
+              </h2>
+            </FadeIn>
+
+            <div className="grid md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-0">
+              {OUTCOMES.map((item, i) => (
+                <FadeIn key={i} delay={0.05 * i}>
+                  <article className="border-t border-ink/[0.15] pt-8 pb-12 md:pb-16">
+                    <Asterisk size={20} className="text-clay mb-4" />
+                    <h3 className="display-sm text-ink mb-5">
+                      {item.heading}
+                    </h3>
+                    {Array.isArray(item.body) ? (
+                      item.body.map((p, j) => (
+                        <p
+                          key={j}
+                          className="max-w-[54ch] text-ink/70 mb-4 last:mb-0"
+                        >
+                          {p}
+                        </p>
+                      ))
+                    ) : (
+                      <p className="max-w-[54ch] text-ink/70">{item.body}</p>
+                    )}
+                  </article>
+                </FadeIn>
+              ))}
+            </div>
+
+            <FadeIn>
+              <div className="max-w-3xl mt-4">
+                <p className="body-lg text-ink/70 mb-4">
+                  When these are in place, growth starts feeling easier instead
+                  of heavier, and the moves you&rsquo;ve been postponing stop
+                  waiting for capacity you don&rsquo;t have.
+                </p>
+                <p className="italic text-lg text-ink/50">
+                  (And you get to enjoy the success you&rsquo;ve built.
+                  Isn&rsquo;t that the whole point?)
+                </p>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
       </div>
     </section>
   );

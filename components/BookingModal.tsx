@@ -64,11 +64,11 @@ export default function BookingModal() {
             role="dialog"
             aria-modal="true"
             aria-label="Book a call"
-            className="relative bg-cream w-full max-w-lg max-h-[90vh] overflow-y-auto p-8 md:p-10 z-10"
+            className="relative bg-cream w-full max-w-lg max-h-[90vh] overflow-y-auto p-8 md:p-10 rounded-xl z-10"
             initial={
               prefersReducedMotion
                 ? false
-                : { opacity: 0, y: 16, scale: 0.98 }
+                : { opacity: 0, y: 12, scale: 0.98 }
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -99,7 +99,10 @@ export default function BookingModal() {
 
             {!submitted ? (
               <>
-                <h2 className="font-display text-2xl md:text-3xl text-ink mb-2">
+                <h2
+                  className="font-display text-ink mb-2"
+                  style={{ fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 900 }}
+                >
                   Let&rsquo;s have a chat
                 </h2>
                 <p className="text-ink/60 mb-8">
@@ -122,7 +125,7 @@ export default function BookingModal() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-burgundy outline-none transition-colors duration-200 placeholder:text-ink/30"
+                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-forest outline-none transition-colors duration-200 placeholder:text-ink/30"
                       placeholder="Jane Smith"
                     />
                   </div>
@@ -140,7 +143,7 @@ export default function BookingModal() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-burgundy outline-none transition-colors duration-200 placeholder:text-ink/30"
+                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-forest outline-none transition-colors duration-200 placeholder:text-ink/30"
                       placeholder="jane@yourbusiness.com"
                     />
                   </div>
@@ -158,7 +161,7 @@ export default function BookingModal() {
                       type="text"
                       value={business}
                       onChange={(e) => setBusiness(e.target.value)}
-                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-burgundy outline-none transition-colors duration-200 placeholder:text-ink/30"
+                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-forest outline-none transition-colors duration-200 placeholder:text-ink/30"
                     />
                   </div>
 
@@ -175,14 +178,14 @@ export default function BookingModal() {
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-burgundy outline-none transition-colors duration-200 placeholder:text-ink/30 resize-none"
+                      className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-forest outline-none transition-colors duration-200 placeholder:text-ink/30 resize-none"
                       placeholder="Tell me a bit about where you're at and what you're looking for..."
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full font-body text-sm tracking-[0.15em] uppercase bg-burgundy text-cream py-3.5 hover:bg-burgundy-light transition-colors duration-200 mt-3"
+                    className="w-full eyebrow bg-forest text-cream py-3.5 rounded-full hover:bg-clay transition-colors duration-200 mt-3"
                   >
                     Send enquiry
                   </button>
@@ -190,7 +193,10 @@ export default function BookingModal() {
               </>
             ) : (
               <div className="py-8 text-center">
-                <h2 className="font-display text-2xl md:text-3xl text-ink mb-4">
+                <h2
+                  className="font-display text-ink mb-4"
+                  style={{ fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 900 }}
+                >
                   Thank you, {name}!
                 </h2>
                 <p className="text-ink/70 mb-3 max-w-sm mx-auto">
@@ -203,7 +209,7 @@ export default function BookingModal() {
                 </p>
                 <button
                   onClick={close}
-                  className="font-body text-sm tracking-[0.15em] uppercase bg-burgundy text-cream px-8 py-3.5 hover:bg-burgundy-light transition-colors duration-200"
+                  className="eyebrow bg-forest text-cream px-8 py-3.5 rounded-full hover:bg-clay transition-colors duration-200"
                 >
                   Close
                 </button>

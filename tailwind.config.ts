@@ -8,20 +8,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#F7F2E9",
-        ink: "#16120F",
-        burgundy: {
-          DEFAULT: "#4A1220",
-          light: "#5C1A28",
-        },
-        mushroom: "#A89888",
+        cream: "#F5F1E8",
+        forest: "#1E3D33",
+        ink: "#1C1B17",
+        clay: "#D95D39",
+        butter: "#F2E38B",
+        lilac: "#B9A5D8",
+        blush: "#E8B4C8",
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "serif"],
-        body: ["var(--font-instrument)", "sans-serif"],
+        display: ["var(--font-archivo)", "sans-serif"],
+        body: ["var(--font-archivo)", "sans-serif"],
+        accent: ["var(--font-instrument-serif)", "serif"],
       },
       maxWidth: {
-        prose: "68ch",
+        content: "1200px",
       },
     },
   },
