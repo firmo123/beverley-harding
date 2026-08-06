@@ -266,7 +266,7 @@ export default function CalmOps() {
           </FadeIn>
 
           {/* 2-col grid matching ItLooksLike pattern */}
-          <div className="grid md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-0 mb-20">
+          <div className="grid md:grid-cols-2 gap-x-8 gap-y-0 mb-20">
             {INVESTING_GRID.map((item, i) => (
               <FadeIn key={i} delay={0.05 * i}>
                 <article className="border-t border-ink/[0.15] pt-8 pb-12 md:pb-16">

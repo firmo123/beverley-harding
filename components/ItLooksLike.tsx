@@ -54,7 +54,7 @@ export default function ItLooksLike() {
               </h2>
             </FadeIn>
 
-            <div className="grid md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-0">
+            <div className="grid md:grid-cols-2 gap-x-8 gap-y-0">
               {OUTCOMES.map((item, i) => (
                 <FadeIn key={i} delay={0.05 * i}>
                   <article className="border-t border-ink/[0.15] pt-8 pb-12 md:pb-16">
