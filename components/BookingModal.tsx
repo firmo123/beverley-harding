@@ -47,10 +47,10 @@ export default function BookingModal() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[100] overflow-y-auto">
           {/* Backdrop */}
           <motion.div
-            className="absolute inset-0 bg-ink/60"
+            className="fixed inset-0 bg-ink/60"
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -59,12 +59,14 @@ export default function BookingModal() {
             aria-hidden="true"
           />
 
+          {/* Centering wrapper */}
+          <div className="flex min-h-full items-center justify-center p-4">
           {/* Modal */}
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label="Book a call"
-            className="relative bg-cream w-full max-w-lg max-h-[90vh] overflow-y-auto p-8 md:p-10 rounded-xl z-10"
+            className="relative bg-cream w-full max-w-lg p-5 md:p-10 rounded-xl z-10"
             initial={
               prefersReducedMotion
                 ? false
@@ -105,12 +107,12 @@ export default function BookingModal() {
                 >
                   Let&rsquo;s have a chat
                 </h2>
-                <p className="text-ink/60 mb-8">
+                <p className="text-ink/60 mb-5 md:mb-8">
                   Tell me a little about you and your business, and I&rsquo;ll
                   be in touch to arrange a call.
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-3 md:space-y-5">
                   <div>
                     <label
                       htmlFor="booking-name"
@@ -175,7 +177,7 @@ export default function BookingModal() {
                     <textarea
                       id="booking-message"
                       required
-                      rows={4}
+                      rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="w-full bg-transparent text-ink py-2.5 px-0 border-b-[1.5px] border-ink/15 focus:border-forest outline-none transition-colors duration-200 placeholder:text-ink/30 resize-none"
@@ -216,6 +218,7 @@ export default function BookingModal() {
               </div>
             )}
           </motion.div>
+          </div>
         </div>
       )}
     </AnimatePresence>

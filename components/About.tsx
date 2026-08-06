@@ -19,7 +19,7 @@ export default function About() {
 
           {/* R2: Content — photo + text layout */}
           <div>
-            <div className="grid md:grid-cols-[minmax(0,440px)_1fr] gap-10 lg:gap-12 items-start">
+            <div className="grid md:grid-cols-[minmax(0,440px)_1fr] gap-10 lg:gap-12">
               {/* Photo column: sticky on desktop */}
               <FadeIn>
                 <div className="md:sticky md:top-[120px] md:self-start">
